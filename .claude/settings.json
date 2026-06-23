@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx prisma *)",
+      "Bash(npx shadcn@latest init -d -y)",
+      "Bash(npm ls *)",
+      "Bash(rm -f src/components/ui/button.tsx)",
+      "Bash(rm -rf node_modules/.package-lock.json package-lock.json)",
+      "Bash(npx shadcn@2.1.8 add button card input label textarea badge table select checkbox dialog dropdown-menu sonner --overwrite --yes)",
+      "PowerShell($conns = Get-NetTCPConnection -LocalPort 3100 -State Listen -ErrorAction SilentlyContinue; if \\($conns\\) { $conns.OwningProcess | Select-Object -Unique | ForEach-Object { Write-Output \"Killing PID $_\"; Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue } } else { Write-Output \"Nothing on 3100\" })",
+      "PowerShell($conns = Get-NetTCPConnection -LocalPort 3100 -State Listen -ErrorAction SilentlyContinue; if \\($conns\\) { $conns.OwningProcess | Select-Object -Unique | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue } ; Write-Output \"Stopped dev server on 3100\" } else { Write-Output \"Nothing on 3100\" })",
+      "PowerShell($ports = 3000,3100,3101; foreach \\($p in $ports\\) { $c = Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue; if \\($c\\) { $pid = \\($c.OwningProcess | Select-Object -Unique\\) -join ','; $name = \\(Get-Process -Id \\($c.OwningProcess | Select-Object -First 1\\) -ErrorAction SilentlyContinue\\).ProcessName; Write-Output \"Port $p : LISTENING \\(PID $pid, $name\\)\" } else { Write-Output \"Port $p : free\" } })",
+      "Bash(npx shadcn@2.1.8 add \"https://magicui.design/r/animated-gradient-text.json\" --overwrite --yes)",
+      "Bash(npx shadcn@2.1.8 add \"https://ui.aceternity.com/registry/spotlight.json\" --overwrite --yes)",
+      "PowerShell($c = Get-NetTCPConnection -LocalPort 3100 -State Listen -ErrorAction SilentlyContinue; if \\($c\\) { $c.OwningProcess | Select-Object -Unique | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }; Write-Output \"Stopped 3100\" } else { Write-Output \"3100 already free\" })",
+      "Bash(ssh -o StrictHostKeyChecking=no -o BatchMode=yes -T git@github.com)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(git init *)",
+      "Bash(grep -iE \"\\(^|/\\)\\\\.env$|node_modules|\\\\.next/|\\\\.db$|uploads/[^.]\")"
+    ]
+  }
+}
