@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   title: "Manoj Medical & General Store",
   description:
-    "Medicines, personal care, groceries and baby care — Manoj Medical and General Store.",
+    "Medicines, personal care and baby care — Manoj Medical and General Store.",
 };
 
 export default function RootLayout({

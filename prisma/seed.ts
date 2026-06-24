@@ -50,19 +50,6 @@ const products = [
     prescriptionRequired: false,
   },
   {
-    name: "Tata Salt",
-    category: "Grocery",
-    brand: "Tata",
-    description: "Vacuum evaporated iodised salt for everyday cooking.",
-    price: 28,
-    mrp: 30,
-    stockQuantity: 200,
-    unit: "1 kg pack",
-    imageUrl:
-      "https://images.unsplash.com/photo-1518110925495-b37e912c5b1f?w=600&q=80",
-    prescriptionRequired: false,
-  },
-  {
     name: "Cerelac Baby Cereal (Wheat)",
     category: "Baby Care",
     brand: "Nestle",

@@ -1,29 +1,27 @@
 // Prisma schema for Manoj Medical and General Store.
-// Using SQLite for zero-setup local dev. To move to PostgreSQL later:
-//   1. Change provider below to "postgresql"
-//   2. Set DATABASE_URL to your Postgres URL in .env
-//   3. Run `npx prisma migrate dev`
+// Database: MongoDB Atlas (works on Vercel — no local file needed).
+// After changing the schema run: npx prisma db push
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model Product {
-  id                   String    @id @default(cuid())
+  id                   String    @id @default(auto()) @map("_id") @db.ObjectId
   name                 String
   category             String
   brand                String?
   description          String?
-  price                Float // selling price (required)
-  mrp                  Float? // original price (for showing discounts)
+  price                Float
+  mrp                  Float?
   stockQuantity        Int       @default(0)
-  unit                 String? // e.g. "1 strip of 10 tablets", "500g"
-  imageUrl             String? // uploaded path (/uploads/..) or external URL
+  unit                 String?
+  imageUrl             String?
   prescriptionRequired Boolean   @default(false)
   expiryDate           DateTime?
   createdAt            DateTime  @default(now())

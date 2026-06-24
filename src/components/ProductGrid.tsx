@@ -3,8 +3,6 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import ProductCard, { type ProductCardData } from "@/components/ProductCard";
 
-// Renders the product grid with a subtle, one-time staggered fade-in as it
-// scrolls into view. Kept intentionally light so the grid stays fast to scan.
 const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.06 } },
@@ -23,7 +21,7 @@ export default function ProductGrid({
       initial={reduce ? undefined : "hidden"}
       whileInView={reduce ? undefined : "show"}
       viewport={{ once: true, margin: "-50px" }}
-      className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
     >
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />

@@ -262,7 +262,7 @@ export default function ProductForm({
           <Input
             value={values.imageUrl}
             onChange={(e) => set("imageUrl", e.target.value)}
-            placeholder="https://... or /uploads/..."
+            placeholder="https://... (Cloudinary or any image URL)"
             className="mt-2"
           />
           {uploading && (

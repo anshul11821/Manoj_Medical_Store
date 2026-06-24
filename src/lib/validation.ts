@@ -18,7 +18,6 @@ export type ProductInput = {
 export const CATEGORIES = [
   "Medicine",
   "Personal Care",
-  "Grocery",
   "Baby Care",
   "Household",
   "Other",
