@@ -60,9 +60,21 @@ export async function POST(req: Request) {
     await writeFile(path.join(uploadDir, filename), bytes);
 
     return NextResponse.json({ url: `/uploads/${filename}` });
-  } catch {
+  } catch (err) {
+    // Surface the real reason in the Vercel logs (admin-only route).
+    const e = err as { http_code?: number; message?: string; name?: string };
+    console.error("Image upload failed:", {
+      name: e?.name,
+      http_code: e?.http_code,
+      message: e?.message,
+    });
     return NextResponse.json(
-      { error: "Image upload failed. Please try again." },
+      {
+        error:
+          "Image upload failed: " +
+          (e?.message || "unknown error") +
+          (e?.http_code ? ` (Cloudinary HTTP ${e.http_code})` : ""),
+      },
       { status: 500 }
     );
   }
